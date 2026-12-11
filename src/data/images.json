@@ -1,0 +1,146 @@
+{
+ "dubai-group": {
+  "w": 1600,
+  "h": 791
+ },
+ "dubai-certificate": {
+  "w": 1600,
+  "h": 791
+ },
+ "dubai-delegation": {
+  "w": 1600,
+  "h": 791
+ },
+ "dubai-discussion": {
+  "w": 1600,
+  "h": 791
+ },
+ "dubai-session": {
+  "w": 1600,
+  "h": 1200
+ },
+ "dubai-ecosystem": {
+  "w": 1600,
+  "h": 791
+ },
+ "lotte-hosts": {
+  "w": 1600,
+  "h": 791
+ },
+ "lotte-team": {
+  "w": 1600,
+  "h": 791
+ },
+ "lotte-students": {
+  "w": 1600,
+  "h": 791
+ },
+ "lotte-students-2": {
+  "w": 1600,
+  "h": 791
+ },
+ "lotte-cheer": {
+  "w": 1600,
+  "h": 791
+ },
+ "lotte-students-3": {
+  "w": 1600,
+  "h": 791
+ },
+ "lotte-group": {
+  "w": 1600,
+  "h": 791
+ },
+ "lotte-session": {
+  "w": 1600,
+  "h": 791
+ },
+ "goa-cashew-group": {
+  "w": 1600,
+  "h": 900
+ },
+ "goa-friends": {
+  "w": 1600,
+  "h": 1200
+ },
+ "goa-heritage": {
+  "w": 1280,
+  "h": 960
+ },
+ "goa-distillery-group": {
+  "w": 1600,
+  "h": 768
+ },
+ "goa-awards-wall": {
+  "w": 1600,
+  "h": 1200
+ },
+ "goa-interaction": {
+  "w": 1600,
+  "h": 791
+ },
+ "goa-village-session": {
+  "w": 1600,
+  "h": 791
+ },
+ "goa-village-talk": {
+  "w": 1600,
+  "h": 791
+ },
+ "pune-industrial-visit": {
+  "w": 1500,
+  "h": 1000
+ },
+ "pune-welcome": {
+  "w": 1600,
+  "h": 612
+ },
+ "pune-bus-group": {
+  "w": 1280,
+  "h": 720
+ },
+ "pune-plant-walk": {
+  "w": 720,
+  "h": 1280
+ },
+ "pune-iv-group": {
+  "w": 1280,
+  "h": 825
+ },
+ "workshop-casework": {
+  "w": 1600,
+  "h": 1200
+ },
+ "workshop-discussion": {
+  "w": 1600,
+  "h": 1200
+ },
+ "outbound-pyramid": {
+  "w": 1600,
+  "h": 1200
+ },
+ "outbound-team": {
+  "w": 1600,
+  "h": 1200
+ },
+ "workshop-laptops": {
+  "w": 1600,
+  "h": 1200
+ },
+ "outbound-pyramid-2": {
+  "w": 1600,
+  "h": 1200
+ },
+ "lecture-audience": {
+  "w": 1600,
+  "h": 1200
+ },
+ "lecture-session": {
+  "w": 1600,
+  "h": 1200
+ },
+ "classroom-teams": {
+  "w": 1600,
+  "h": 1200
+ }
+}

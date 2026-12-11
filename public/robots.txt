@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://focusforwardsolutions.in/sitemap-index.xml

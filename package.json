@@ -1,0 +1,20 @@
+{
+  "name": "focus-forward-solutions",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Focus Forward Solutions, Pune: industry–academia engagement for management and engineering universities.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/cinzel": "^5.3.1",
+    "astro": "^7.5.0"
+  }
+}

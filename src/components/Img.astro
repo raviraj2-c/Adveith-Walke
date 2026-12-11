@@ -1,0 +1,28 @@
+---
+import manifest from '../data/images.json';
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+  [key: string]: unknown;
+}
+const { name, alt, sizes = '(min-width: 1024px) 50vw, 100vw', class: cls, eager = false, ...rest } = Astro.props;
+const meta = (manifest as Record<string, { w: number; h: number }>)[name];
+if (!meta) throw new Error(`Unknown image "${name}"`);
+---
+<img
+  src={`/images/${name}-1600.webp`}
+  srcset={`/images/${name}-800.webp 800w, /images/${name}-1600.webp ${meta.w}w`}
+  sizes={sizes}
+  width={meta.w}
+  height={meta.h}
+  alt={alt}
+  class={cls}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={eager ? 'high' : undefined}
+  {...rest}
+/>

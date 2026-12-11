@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink } from '../data/site';
+import { services } from '../data/services';
+
+const slots = ['10:00 AM', '11:30 AM', '01:00 PM', '02:30 PM', '04:00 PM', '05:30 PM'];
+const modes = ['Video call', 'Phone call', 'In person (Pune)'];
+const faqs = [
+  { q: 'Which institutions do you work with?', a: 'We work with management and engineering universities, autonomous colleges and institutes, from first-year induction programmes to final-year placement preparation.' },
+  { q: 'How far in advance should we plan?', a: 'Industrial visits and on-campus sessions can usually be arranged in 2 – 4 weeks. Study tours need 4 – 6 weeks, and global immersions 8 – 12 weeks to allow for travel and visas.' },
+  { q: 'Can a programme be customised for our curriculum?', a: 'Yes. Every engagement starts with a discovery call where we map hosts, sessions and activities to your course outcomes and academic calendar.' },
+  { q: 'Do you provide documentation after the programme?', a: 'Yes. You receive attendance, photographs and a summary report that can be used for internal reviews and accreditation records.' },
+];
+---
+<Base title="Contact & appointments" description={`Contact ${site.name} in Pune. Send an enquiry, chat on WhatsApp or book a consultation for your university.`}>
+  <PageHero
+    eyebrow="Contact"
+    title="Let’s plan something <em>worth remembering.</em>"
+    lede="Send us a message, book a consultation slot or simply say hello on WhatsApp. We reply within one working day."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+  />
+
+  <section class="section on-light">
+    <div class="container contact">
+      <div>
+        <p class="eyebrow" data-reveal>Reach us directly</p>
+        <h2 class="h2" data-split style="font-size:clamp(2rem,3.4vw,3rem);margin-bottom:32px">Talk to a <em>real person.</em></h2>
+        <div class="contact__cards">
+          <a class="c-card c-card--wa" href={whatsappLink()} target="_blank" rel="noopener" data-reveal>
+            <span class="c-card__icon"><Icon name="whatsapp" size={24} /></span>
+            <span><small>Fastest response</small><strong>Chat on WhatsApp</strong></span>
+            <Icon name="arrowUpRight" size={20} class="c-card__go" />
+          </a>
+          <a class="c-card" href={`mailto:${site.email}`} data-reveal style="--d:.06s">
+            <span class="c-card__icon"><Icon name="mail" size={22} /></span>
+            <span><small>Email</small><strong>{site.email}</strong></span>
+            <Icon name="arrowUpRight" size={20} class="c-card__go" />
+          </a>
+          <a class="c-card" href={site.phoneHref} data-reveal style="--d:.12s">
+            <span class="c-card__icon"><Icon name="phone" size={22} /></span>
+            <span><small>Call</small><strong>{site.phoneDisplay}</strong></span>
+            <Icon name="arrowUpRight" size={20} class="c-card__go" />
+          </a>
+          <a class="c-card" href={site.social.linkedin} target="_blank" rel="noopener" data-reveal style="--d:.18s">
+            <span class="c-card__icon"><Icon name="linkedin" size={22} /></span>
+            <span><small>Follow</small><strong>LinkedIn</strong></span>
+            <Icon name="arrowUpRight" size={20} class="c-card__go" />
+          </a>
+          <div class="c-card" data-reveal style="--d:.24s">
+            <span class="c-card__icon"><Icon name="pin" size={22} /></span>
+            <span><small>Office</small><strong>{site.address}</strong></span>
+          </div>
+          <div class="c-card" data-reveal style="--d:.3s">
+            <span class="c-card__icon"><Icon name="clock" size={22} /></span>
+            <span><small>Working hours</small><strong>{site.hours}</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-reveal style="--d:.1s" id="book">
+        <div class="tabs" role="tablist" aria-label="Contact options" data-tabs data-active="0">
+          <span class="tabs__pill" aria-hidden="true"></span>
+          <button class="tab" role="tab" id="tab-msg" aria-selected="true" aria-controls="panel-msg" type="button"><Icon name="chat" size={18} /> Send a message</button>
+          <button class="tab" role="tab" id="tab-book" aria-selected="false" aria-controls="panel-book" tabindex="-1" type="button"><Icon name="calendar" size={18} /> Book appointment</button>
+        </div>
+
+        <!-- MESSAGE -->
+        <div class="tabpanel" role="tabpanel" id="panel-msg" aria-labelledby="tab-msg">
+          <h2>Send us an enquiry</h2>
+          <p>Tell us a little about your institution and what you have in mind.</p>
+          <form class="form" data-form="contact" data-endpoint={site.formEndpoint} data-whatsapp={site.whatsapp} novalidate>
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="form__row">
+              <div class="field"><label for="c-name">Full name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name" /><span class="field__err" aria-live="polite"></span></div>
+              <div class="field"><label for="c-desig">Designation</label><input id="c-desig" name="designation" autocomplete="organization-title" placeholder="e.g. Director, TPO, Professor" /><span class="field__err"></span></div>
+            </div>
+            <div class="field"><label for="c-inst">University / institution <span class="req">*</span></label><input id="c-inst" name="institution" required autocomplete="organization" /><span class="field__err" aria-live="polite"></span></div>
+            <div class="form__row">
+              <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email" /><span class="field__err" aria-live="polite"></span></div>
+              <div class="field"><label for="c-phone">Phone <span class="req">*</span></label><input id="c-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" /><span class="field__err" aria-live="polite"></span></div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label for="c-svc">Interested in</label>
+                <select id="c-svc" name="service">
+                  <option value="">Select a programme</option>
+                  {services.map((s) => <option value={s.title} data-slug={s.slug}>{s.title}</option>)}
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+                <span class="field__err"></span>
+              </div>
+              <div class="field">
+                <label for="c-size">Approx. number of students</label>
+                <select id="c-size" name="students">
+                  <option value="">Select</option>
+                  <option>Under 50</option><option>50 – 150</option><option>150 – 300</option><option>300+</option>
+                </select>
+                <span class="field__err"></span>
+              </div>
+            </div>
+            <div class="field"><label for="c-msg">Message <span class="req">*</span></label><textarea id="c-msg" name="message" required placeholder="Programme, semester, preferred dates or any questions"></textarea><span class="field__err" aria-live="polite"></span></div>
+            <div class="form__foot">
+              <p class="form__note">We use your details only to respond to this enquiry.</p>
+              <button class="btn btn--dark" type="submit"><span class="btn__label">Send enquiry</span> <Icon name="arrow" size={18} /></button>
+            </div>
+          </form>
+          <div class="success" data-success aria-live="polite">
+            <div class="success__tick"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></div>
+            <h3>Thank you!</h3>
+            <p data-success-note></p>
+            <div class="success__actions">
+              <a class="btn btn--primary btn--sm" href={whatsappLink()} target="_blank" rel="noopener" data-success-wa><Icon name="whatsapp" size={16} /> Open WhatsApp</a>
+              <button class="btn btn--outline btn--sm" type="button" data-reset>Send another</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOOKING -->
+        <div class="tabpanel" role="tabpanel" id="panel-book" aria-labelledby="tab-book" hidden>
+          <h2>Book a consultation</h2>
+          <p>Pick a date and time for a 45-minute discovery call with our team. We will confirm your slot.</p>
+          <form class="form" data-form="booking" data-endpoint={site.formEndpoint} data-whatsapp={site.whatsapp} novalidate>
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="form__row">
+              <div class="field"><label for="b-name">Full name <span class="req">*</span></label><input id="b-name" name="name" required autocomplete="name" /><span class="field__err" aria-live="polite"></span></div>
+              <div class="field"><label for="b-inst">University / institution <span class="req">*</span></label><input id="b-inst" name="institution" required autocomplete="organization" /><span class="field__err" aria-live="polite"></span></div>
+            </div>
+            <div class="form__row">
+              <div class="field"><label for="b-email">Email <span class="req">*</span></label><input id="b-email" name="email" type="email" required autocomplete="email" /><span class="field__err" aria-live="polite"></span></div>
+              <div class="field"><label for="b-phone">Phone <span class="req">*</span></label><input id="b-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" /><span class="field__err" aria-live="polite"></span></div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label for="b-svc">Programme to discuss</label>
+                <select id="b-svc" name="service">
+                  <option value="">General consultation</option>
+                  {services.map((s) => <option value={s.title} data-slug={s.slug}>{s.title}</option>)}
+                </select>
+                <span class="field__err"></span>
+              </div>
+              <div class="field"><label for="b-date">Preferred date <span class="req">*</span></label><input id="b-date" name="date" type="date" required /><span class="field__err" aria-live="polite"></span></div>
+            </div>
+            <fieldset class="field" data-required>
+              <legend>Preferred time (IST) <span class="req">*</span></legend>
+              <div class="slots" style="margin-top:8px">
+                {slots.map((t) => <label class="slot"><input type="radio" name="time" value={t} /><span>{t}</span></label>)}
+              </div>
+              <span class="field__err" aria-live="polite"></span>
+            </fieldset>
+            <fieldset class="field" data-required>
+              <legend>Meeting mode <span class="req">*</span></legend>
+              <div class="seg" style="margin-top:8px">
+                {modes.map((m, i) => <label class="slot"><input type="radio" name="mode" value={m} checked={i === 0} /><span>{m}</span></label>)}
+              </div>
+              <span class="field__err" aria-live="polite"></span>
+            </fieldset>
+            <div class="field"><label for="b-notes">Anything we should know?</label><textarea id="b-notes" name="message" placeholder="Batch size, semester, destinations you are considering…" style="min-height:100px"></textarea><span class="field__err"></span></div>
+            <div class="form__foot">
+              <p class="form__note">Mon – Sat only. Your slot is confirmed once our team gets back to you.</p>
+              <button class="btn btn--primary" type="submit"><span class="btn__label">Request appointment</span> <Icon name="calendar" size={18} /></button>
+            </div>
+          </form>
+          <div class="success" data-success aria-live="polite">
+            <div class="success__tick"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></div>
+            <h3>Request received</h3>
+            <p data-success-note></p>
+            <div class="success__actions">
+              <a class="btn btn--dark btn--sm" href="#" data-ics><Icon name="calendar" size={16} /> Add to calendar</a>
+              <a class="btn btn--primary btn--sm" href={whatsappLink()} target="_blank" rel="noopener" data-success-wa><Icon name="whatsapp" size={16} /> Open WhatsApp</a>
+              <button class="btn btn--outline btn--sm" type="button" data-reset>Book another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-white">
+    <div class="container" style="max-width:980px">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>FAQs</p>
+        <h2 class="h2" data-split>Good to <em>know.</em></h2>
+      </div>
+      <div class="faq">
+        {faqs.map((f, i) => (
+          <details data-reveal open={i === 0}>
+            <summary>{f.q}<i><Icon name="plus" size={18} /></i></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

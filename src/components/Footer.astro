@@ -1,0 +1,57 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, site, whatsappLink } from '../data/site';
+import { services } from '../data/services';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <p class="site-footer__statement" data-reveal>
+        Industry, meet <em>academia.</em>
+      </p>
+      <a class="site-footer__cta" href="/contact/" data-magnetic>
+        <span>Start a conversation</span>
+        <Icon name="arrowUpRight" size={28} />
+      </a>
+    </div>
+
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <Logo />
+        <p>{site.tagline}</p>
+        <p class="muted">Industry–academia engagement for management and engineering universities, from {site.city}.</p>
+      </div>
+      <div>
+        <h3 class="site-footer__h">Explore</h3>
+        <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h3 class="site-footer__h">Services</h3>
+        <ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}</ul>
+      </div>
+      <div>
+        <h3 class="site-footer__h">Reach us</h3>
+        <ul class="site-footer__contact">
+          <li><Icon name="mail" size={18} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><Icon name="phone" size={18} /><a href={site.phoneHref}>{site.phoneDisplay}</a></li>
+          <li><Icon name="whatsapp" size={18} /><a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><Icon name="linkedin" size={18} /><a href={site.social.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><Icon name="pin" size={18} /><span>{site.address}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <button class="to-top" type="button" data-to-top>Back to top <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg></button>
+    </div>
+  </div>
+  <div class="site-footer__giant" aria-hidden="true">Focus Forward</div>
+</footer>
+
+<a class="wa-fab" href={whatsappLink()} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-wa-fab>
+  <Icon name="whatsapp" size={26} />
+  <span class="wa-fab__label">Chat with us</span>
+</a>
