@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<a href="/" class:list={['logo', cls]} aria-label={`${site.name}, home`}>
+  <img class="logo__mark" src="/brand/mark.webp" alt="" width="810" height="475" />
+  <span class="logo__word">
+    <span class="logo__name">Focus Forward</span>
+    <span class="logo__sub">Solutions</span>
+  </span>
+</a>

@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const values = [
+  { icon: 'target', t: 'Purpose over outings', d: 'If it doesn’t map to a learning outcome, it doesn’t make the itinerary.' },
+  { icon: 'shield', t: 'Care, always', d: 'Student safety and faculty peace of mind come before everything else.' },
+  { icon: 'handshake', t: 'Honest partnerships', d: 'Clear plans, transparent communication and no surprises on the day.' },
+  { icon: 'spark', t: 'Keep it current', d: 'Industries change fast. Our hosts, speakers and modules change with them.' },
+];
+
+const places = [
+  { name: 'Pune', em: 'region', note: 'FMCG, manufacturing & technology hubs' },
+  { name: 'Goa', em: 'study tours', note: 'Heritage enterprise, agri-business & community' },
+  { name: 'Dubai', em: 'immersion', note: 'Innovation districts & start-up ecosystems' },
+  { name: 'Your campus', em: 'too', note: 'Training, expert sessions & outbound learning' },
+];
+---
+<Base title="About us" description={`About ${site.name}: a Pune-based EdTech company building industry–academia engagement for management and engineering universities.`}>
+  <PageHero
+    eyebrow="About us"
+    title="We help universities <em>look forward.</em>"
+    lede="A Pune-based EdTech team connecting management and engineering institutions with the industries their students are preparing to join."
+    image="lotte-group"
+    imageAlt="Students and faculty with an industry host team"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+  />
+
+  <section class="section on-light">
+    <div class="container story">
+      <div class="story__media">
+        <div class="frame" data-reveal="clip"><Img name="dubai-delegation" alt="Faculty and hosts during a global immersion programme" sizes="(min-width: 1000px) 45vw, 100vw" /></div>
+        <div class="frame frame--small" data-reveal="clip" style="--d:.3s"><Img name="outbound-team" alt="Students in a team challenge" sizes="25vw" /></div>
+      </div>
+      <div class="story__copy">
+        <p class="eyebrow" data-reveal>Our story</p>
+        <h2 class="h2" data-split style="margin-bottom:32px">Built on a simple belief: <em>students learn best by seeing.</em></h2>
+        <p data-reveal>{site.name} was founded in {site.city} to solve a gap every university knows well. Students graduate with strong theory, but too few have seen a production line, sat across from a business leader or worked through a problem with a real team.</p>
+        <p data-reveal>We build that bridge. Working alongside faculty, placement cells and industry hosts, we design engagement programmes, from industrial visits and study tours to global immersions and corporate-readiness training, that give students context, confidence and a head start.</p>
+        <p data-reveal>Today we work with management and engineering institutions across Maharashtra and beyond, with programmes running from Pune’s industrial belt to Goa and Dubai.</p>
+        <p class="draft-note" data-reveal><Icon name="doc" size={14} /> Draft introduction: to be confirmed by the Focus Forward team</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-dark">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>What drives us</p>
+        <h2 class="h2" data-split>Mission &amp; <em>vision.</em></h2>
+      </div>
+      <div class="mv">
+        <article class="mv-card" data-reveal>
+          <span class="mv-card__label">Mission</span>
+          <p>To make industry exposure a meaningful, measurable part of every student’s education.</p>
+          <span class="mv-card__big" aria-hidden="true">M</span>
+        </article>
+        <article class="mv-card" data-reveal style="--d:.12s">
+          <span class="mv-card__label">Vision</span>
+          <p>A future where every graduate walks into their first job already knowing how industry works.</p>
+          <span class="mv-card__big" aria-hidden="true">V</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-light">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Our values</p>
+          <h2 class="h2" data-split>How we <em>work.</em></h2>
+        </div>
+        <p class="lede" data-reveal>Four principles shape every programme we design, whether it is a half-day visit or a week overseas.</p>
+      </div>
+      <div class="values" data-reveal>
+        {values.map((v) => (
+          <div class="value">
+            <Icon name={v.icon} size={28} />
+            <h3>{v.t}</h3>
+            <p>{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-navy">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Where we work</p>
+          <h2 class="h2" data-split>Rooted in Pune. <em>Reaching further.</em></h2>
+        </div>
+        <p class="lede" data-reveal>We take students wherever the learning is, and bring industry to campus when that works better.</p>
+      </div>
+      <div class="places">
+        {places.map((p, i) => (
+          <div class="place" data-reveal style={`--d:${i * 0.08}s`}>
+            <h3>{p.name} <em>{p.em}</em></h3>
+            <p>{p.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Let’s design your next <em>engagement.</em>" />
+</Base>

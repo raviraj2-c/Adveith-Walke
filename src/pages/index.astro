@@ -1,0 +1,245 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Swoosh from '../components/Swoosh.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/services';
+import { site, whatsappLink } from '../data/site';
+
+const places = ['Industrial visits · Pune', 'Global immersion · Dubai', 'Study tours · Goa', 'Corporate readiness training', 'Outbound leadership', 'Industry expert sessions', 'Management & engineering universities'];
+
+const steps = [
+  { t: 'Discover', d: 'We sit with your faculty and placement team to understand programme outcomes, batch profile and calendar.' },
+  { t: 'Design', d: 'We propose a tailored engagement, with hosts, speakers, itinerary and learning tools mapped to your goals.' },
+  { t: 'Deliver', d: 'Our coordinators run everything on the ground: permissions, travel, safety, sessions and live updates.' },
+  { t: 'Document', d: 'You receive photographs, attendance and a learning report, ready for academic and accreditation records.' },
+];
+
+const why = [
+  { icon: 'target', t: 'Curriculum first', d: 'Every engagement is mapped to course outcomes, so it counts as learning, not just an outing.' },
+  { icon: 'handshake', t: 'Real industry access', d: 'Plant floors, innovation hubs, founders and functional heads, not brochure tours.' },
+  { icon: 'shield', t: 'Safe, end-to-end delivery', d: 'One accountable team for logistics, permissions, travel and on-ground student care.' },
+  { icon: 'doc', t: 'Reports you can use', d: 'Clean documentation that supports internal reviews and accreditation reporting.' },
+];
+---
+<Base page="home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow" data-reveal>Industry–Academia Engagement · {site.city}</p>
+        <h1 class="hero__title" data-split>Where classrooms meet the <em>real world.</em></h1>
+        <p class="hero__lede" data-reveal style="--d:.35s">
+          {site.name} partners with management and engineering universities to design industrial visits, global immersions and training that move students from knowing to doing.
+        </p>
+        <div class="hero__actions" data-reveal style="--d:.5s">
+          <a class="btn btn--primary" href="/services/" data-magnetic><span>Explore our programmes</span> <Icon name="arrow" size={18} /></a>
+          <a class="btn btn--ghost" href="/contact/#book"><Icon name="calendar" size={18} /> Book a consultation</a>
+        </div>
+        <div class="hero__meta" data-reveal style="--d:.65s">
+          <span><Icon name="pin" size={16} /> Based in Pune, working across India &amp; abroad</span>
+          <span><Icon name="layers" size={16} /> Six engagement formats</span>
+        </div>
+      </div>
+
+      <div class="hero__stage" aria-hidden="false">
+        <div class="hero__card hero__card--a" data-reveal="clip" style="--d:.2s">
+          <Img name="lotte-students-2" alt="Students during an industrial visit near Pune" sizes="(min-width: 1000px) 26vw, 64vw" eager />
+        </div>
+        <div class="hero__card hero__card--b" data-reveal="clip" style="--d:.4s">
+          <Img name="dubai-group" alt="Global immersion cohort in Dubai" sizes="(min-width: 1000px) 18vw, 44vw" eager />
+        </div>
+        <div class="hero__card hero__card--c" data-reveal="clip" style="--d:.6s">
+          <Img name="outbound-pyramid" alt="Students in an outbound team-building challenge" sizes="(min-width: 1000px) 22vw, 52vw" />
+        </div>
+        <Swoosh class="hero__swoosh" />
+        <div class="hero__badge" data-reveal style="--d:1s">
+          <i><Icon name="globe" size={20} /></i>
+          <div><strong>Pune · Goa · Dubai</strong><span>Recent engagement destinations</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">Scroll</div>
+
+    <div class="marquee" aria-label="What we do">
+      <span class="marquee__label">What we do</span>
+      <div class="marquee__track">
+        {[0, 1].map((k) => (
+          <div class="marquee__group" aria-hidden={k === 1 ? 'true' : undefined}>
+            {places.map((p) => <span class="marquee__item">{p}</span>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO STATEMENT -->
+  <section class="section on-light">
+    <div class="container intro-grid">
+      <div class="intro-side" data-reveal>
+        <p class="eyebrow">Who we are</p>
+        <p>An EdTech company from Pune, built for universities that want their students to be industry-ready before they graduate.</p>
+        <a class="link-arrow" href="/about/">Our story <Icon name="arrow" size={16} /></a>
+      </div>
+      <div>
+        <p class="statement" data-words>
+          We close the distance between the lecture hall and the workplace, by bringing students onto factory floors, into global innovation hubs and in front of the people who run industries. <em>Focused minds, brighter futures.</em>
+        </p>
+        <div class="intro-foot">
+          <div class="pillar" data-reveal>
+            <h3><Icon name="factory" size={22} /> Exposure</h3>
+            <p>Industrial visits, study tours and global immersions that show how organisations really work.</p>
+          </div>
+          <div class="pillar" data-reveal style="--d:.1s">
+            <h3><Icon name="briefcase" size={22} /> Readiness</h3>
+            <p>Training and expert sessions that build the confidence recruiters look for.</p>
+          </div>
+          <div class="pillar" data-reveal style="--d:.2s">
+            <h3><Icon name="handshake" size={22} /> Partnership</h3>
+            <p>Long-term relationships between your institution and the industry around it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES LIST -->
+  <section class="section on-white" id="services">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Our services</p>
+          <h2 class="h2" data-split>Six ways we bring industry <em>into education.</em></h2>
+        </div>
+        <p class="lede" data-reveal>Each programme can run on its own or as part of a year-long engagement calendar designed around your academic schedule.</p>
+      </div>
+
+      <div class="svc-list" data-svc-list>
+        {services.map((s) => (
+          <a class="svc-row" href={`/services/${s.slug}/`} data-svc-row data-reveal>
+            <span class="svc-row__num">{s.number}</span>
+            <span class="svc-row__title">{s.title}</span>
+            <span class="svc-row__short">{s.short}</span>
+            <span class="svc-row__go" aria-hidden="true"><Icon name="arrow" size={20} /></span>
+            <span class="svc-row__img"><Img name={s.hero} alt="" sizes="100vw" /></span>
+          </a>
+        ))}
+      </div>
+      <div class="svc-float" data-svc-float aria-hidden="true">
+        {services.map((s) => <Img name={s.hero} alt="" sizes="340px" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section on-dark">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>How it works</p>
+          <h2 class="h2" data-split>One partner, from first call to <em>final report.</em></h2>
+        </div>
+        <p class="lede" data-reveal>A clear four-step process keeps faculty informed, students safe and every engagement tied to learning outcomes.</p>
+      </div>
+      <div class="process" data-scrub>
+        <Swoosh class="process__line" />
+        <ol class="process__steps">
+          {steps.map((s, i) => (
+            <li class="step" data-reveal style={`--d:${i * 0.12}s`}>
+              <span class="step__dot" aria-hidden="true"></span>
+              <span class="step__n">Step 0{i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOMENTS -->
+  <section class="section on-light">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Moments from the field</p>
+          <h2 class="h2" data-split>Learning that happens <em>out there.</em></h2>
+        </div>
+        <div data-reveal>
+          <p class="lede">From FMCG plants near Pune to Dubai’s innovation districts and Goa’s heritage enterprises, here is what engagement looks like.</p>
+          <p style="margin-top:24px"><a class="link-arrow" href="/gallery/">View the full gallery <Icon name="arrow" size={16} /></a></p>
+        </div>
+      </div>
+      <div class="mosaic">
+        <figure class="m-a" data-reveal="clip"><Img name="lotte-cheer" alt="Students cheering during an industrial visit" sizes="(min-width: 900px) 40vw, 100vw" /><figcaption><span>Industrial visit</span><span>Pune</span></figcaption></figure>
+        <figure class="m-b" data-reveal="clip" style="--d:.1s"><Img name="dubai-session" alt="Session at a Dubai innovation hub" sizes="(min-width: 900px) 25vw, 50vw" /><figcaption><span>Global immersion</span><span>Dubai</span></figcaption></figure>
+        <figure class="m-c" data-reveal="clip" style="--d:.2s"><Img name="goa-heritage" alt="Students on a study tour at a heritage enterprise in Goa" sizes="(min-width: 900px) 33vw, 50vw" /><figcaption><span>Study tour</span><span>Goa</span></figcaption></figure>
+        <figure class="m-d" data-reveal="clip" style="--d:.15s"><Img name="workshop-discussion" alt="Students in a corporate readiness workshop" sizes="(min-width: 900px) 25vw, 100vw" /><figcaption><span>Readiness training</span><span>On campus</span></figcaption></figure>
+        <figure class="m-e" data-reveal="clip" style="--d:.1s"><Img name="pune-bus-group" alt="Students ready to depart for an industrial visit" sizes="(min-width: 900px) 40vw, 50vw" /><figcaption><span>Industrial visit</span><span>Pune</span></figcaption></figure>
+        <figure class="m-f" data-reveal="clip" style="--d:.25s"><Img name="goa-village-session" alt="Community interaction session in a Goa village" sizes="(min-width: 900px) 33vw, 50vw" /><figcaption><span>Community session</span><span>Goa</span></figcaption></figure>
+        <figure class="m-g mosaic__note" data-reveal="clip" style="--d:.3s"><strong>36+ moments</strong><a class="link-arrow" href="/gallery/" style="color:var(--blue-2)">Open gallery <Icon name="arrow" size={14} /></a></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section on-navy">
+    <div class="container why">
+      <div class="why__sticky">
+        <p class="eyebrow" data-reveal>Why universities choose us</p>
+        <h2 class="h2" data-split>Engagement with <em>intent</em>, delivered with care.</h2>
+        <div class="why__img" data-reveal="clip"><Img name="lotte-hosts" alt="Faculty with industry hosts during an industrial visit" sizes="(min-width: 1000px) 40vw, 100vw" /></div>
+      </div>
+      <div class="why__list">
+        {why.map((w, i) => (
+          <div class="why__item" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="why__icon"><Icon name={w.icon} size={24} /></span>
+            <div><h3>{w.t}</h3><p>{w.d}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE -->
+  <section class="section on-light">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Built for your programme</p>
+        <h2 class="h2" data-split>For management <em>and</em> engineering.</h2>
+      </div>
+      <div class="audience">
+        <article class="aud-card" data-reveal>
+          <Img name="dubai-discussion" alt="Faculty and industry leaders in conversation" sizes="(min-width: 900px) 50vw, 100vw" />
+          <span class="aud-card__tag">Management schools</span>
+          <div class="aud-card__body">
+            <h3>MBA · PGDM · BBA · BMS</h3>
+            <ul>
+              <li><Icon name="check" size={16} /> Strategy, marketing and operations seen live</li>
+              <li><Icon name="check" size={16} /> Global immersions and start-up ecosystems</li>
+              <li><Icon name="check" size={16} /> GD, case and interview readiness</li>
+            </ul>
+            <a class="btn btn--ghost btn--sm" href="/contact/?service=global-immersion#book">Plan for my school <Icon name="arrow" size={16} /></a>
+          </div>
+        </article>
+        <article class="aud-card" data-reveal style="--d:.12s">
+          <Img name="pune-plant-walk" alt="Engineering students walking through an industrial site" sizes="(min-width: 900px) 50vw, 100vw" />
+          <span class="aud-card__tag">Engineering colleges</span>
+          <div class="aud-card__body">
+            <h3>B.Tech · B.E. · Diploma</h3>
+            <ul>
+              <li><Icon name="check" size={16} /> Manufacturing, process and quality systems</li>
+              <li><Icon name="check" size={16} /> Technology parks and R&amp;D environments</li>
+              <li><Icon name="check" size={16} /> Workplace skills for first jobs</li>
+            </ul>
+            <a class="btn btn--ghost btn--sm" href="/contact/?service=industrial-visits#book">Plan for my college <Icon name="arrow" size={16} /></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

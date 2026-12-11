@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import { whatsappLink } from '../data/site';
+interface Props { title?: string; text?: string; image?: string; imageAlt?: string }
+const {
+  title = 'Plan your next <em>industry engagement.</em>',
+  text = 'Tell us about your programme, batch size and goals. We will come back with a tailored plan, usually within one working day.',
+  image = 'dubai-certificate',
+  imageAlt = 'Students and faculty during a Focus Forward programme',
+} = Astro.props;
+---
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div class="cta-band__copy">
+      <p class="eyebrow eyebrow--light" data-reveal>Let’s build it together</p>
+      <h2 class="cta-band__title" data-split set:html={title} />
+      <p data-reveal style="--d:.2s">{text}</p>
+      <div class="cta-band__actions" data-reveal style="--d:.3s">
+        <a class="btn btn--primary" href="/contact/#book" data-magnetic><Icon name="calendar" size={18} /> Book an appointment</a>
+        <a class="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp us</a>
+      </div>
+    </div>
+    <div class="cta-band__media" data-reveal="clip">
+      <Img name={image} alt={imageAlt} sizes="(min-width: 900px) 40vw, 100vw" />
+    </div>
+  </div>
+</section>

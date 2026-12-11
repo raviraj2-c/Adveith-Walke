@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { gallery, galleryCategories } from '../data/gallery';
+---
+<Base title="Gallery" description="Photographs from Focus Forward Solutions industrial visits, global immersions, study tours, training and outbound programmes.">
+  <PageHero
+    eyebrow="Gallery"
+    title="Moments from <em>the field.</em>"
+    lede="Industrial visits, global immersions, study tours and training sessions, captured as they happened."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]}
+  />
+
+  <section class="section on-light">
+    <div class="container">
+      <div class="filters" role="group" aria-label="Filter photographs" data-reveal>
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All<sup>{gallery.length}</sup></button>
+        {galleryCategories.map((c) => (
+          <button class="filter" type="button" data-filter={c} aria-pressed="false">{c}<sup>{gallery.filter((g) => g.cat === c).length}</sup></button>
+        ))}
+      </div>
+      <div class="masonry" data-gallery>
+        {gallery.map((g, i) => (
+          <button class="tile" type="button" data-cat={g.cat} data-caption={g.caption} data-full={`/images/${g.img}-1600.webp`} aria-label={`Open photo: ${g.caption}`} data-reveal style={`--d:${(i % 3) * 0.08}s`}>
+            <Img name={g.img} alt={g.caption} sizes="(min-width: 1050px) 33vw, (min-width: 640px) 50vw, 100vw" />
+            <span class="tile__cap"><small>{g.cat}</small>{g.caption}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <figure style="margin:0;display:grid;justify-items:center">
+      <img class="lightbox__img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" />
+      <figcaption class="lightbox__cap"></figcaption>
+    </figure>
+    <button class="lightbox__close" type="button" aria-label="Close"><Icon name="close" size={22} /></button>
+    <button class="lightbox__prev" type="button" aria-label="Previous photo"><Icon name="arrow" size={22} class="flip" /></button>
+    <button class="lightbox__next" type="button" aria-label="Next photo"><Icon name="arrow" size={22} /></button>
+  </div>
+
+  <CtaBand />
+</Base>
+<style is:global>
+  .flip { transform: scaleX(-1); }
+</style>

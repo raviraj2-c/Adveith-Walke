@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, type Service } from '../../data/services';
+import { whatsappLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+interface Props { service: Service }
+const { service: s } = Astro.props;
+const idx = services.findIndex((x) => x.slug === s.slug);
+const related = [1, 2, 3].map((k) => services[(idx + k) % services.length]);
+const outcomesImg = s.gallery[0];
+const ctaPool = ['pune-bus-group', 'lotte-cheer', 'goa-cashew-group', 'outbound-team', 'dubai-group', 'workshop-casework'];
+const ctaImg = ctaPool.find((n) => n !== s.hero && !s.gallery.includes(n)) ?? 'pune-bus-group';
+const titleHtml = s.title.replace(/(\S+)$/, '<em>$1</em>');
+---
+<Base title={s.title} description={s.short} image={`/images/${s.hero}-1600.webp`}>
+  <PageHero
+    eyebrow={`Service ${s.number}`}
+    title={titleHtml}
+    lede={s.kicker + '.'}
+    image={s.hero}
+    imageAlt={s.title}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: s.title }]}
+  >
+    <div class="hero__actions" data-reveal style="--d:.4s">
+      <a class="btn btn--primary" href={`/contact/?service=${s.slug}#book`} data-magnetic><Icon name="calendar" size={18} /> Book a consultation</a>
+      <a class="btn btn--ghost" href={whatsappLink(`Hello, I would like to know more about your ${s.title} programme.`)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Ask on WhatsApp</a>
+    </div>
+  </PageHero>
+
+  <section class="section on-light">
+    <div class="container svc-overview">
+      <div class="svc-overview__copy">
+        <p class="eyebrow" data-reveal>Overview</p>
+        {s.intro.map((p, i) => <p class={i === 0 ? 'lead' : undefined} data-reveal style={`--d:${i * 0.1}s`}>{p}</p>)}
+      </div>
+      <aside class="glance" data-reveal style="--d:.15s">
+        <h2>At a glance</h2>
+        <dl>
+          {s.glance.map((g) => <div><dt>{g.label}</dt><dd>{g.value}</dd></div>)}
+        </dl>
+        <div class="glance__ideal">{s.idealFor.map((t) => <span>{t}</span>)}</div>
+        <a class="btn btn--primary" href={`/contact/?service=${s.slug}#book`}>Plan this programme</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section on-dark">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>What’s included</p>
+          <h2 class="h2" data-split>Everything handled, <em>end to end.</em></h2>
+        </div>
+        <p class="lede" data-reveal>Faculty focus on teaching. We take care of the planning, coordination and paperwork.</p>
+      </div>
+      <div class="incl">
+        {s.included.map((it, i) => (
+          <div class="incl__item" data-reveal style={`--d:${(i % 3) * 0.08}s`}>
+            <span class="incl__n">0{i + 1}</span>
+            <h3>{it.title}</h3>
+            <p>{it.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-white">
+    <div class="container outcomes">
+      <div>
+        <p class="eyebrow" data-reveal>Outcomes</p>
+        <h2 class="h2" data-split style="margin-bottom:40px">What students and <em>institutions gain.</em></h2>
+        <ol>{s.outcomes.map((o, i) => <li data-reveal style={`--d:${i * 0.08}s`}>{o}</li>)}</ol>
+      </div>
+      <div class="outcomes__media" data-reveal="clip"><Img name={outcomesImg} alt={`${s.title} in progress`} sizes="(min-width: 1000px) 45vw, 100vw" /></div>
+    </div>
+  </section>
+
+  {s.gallery.length > 1 && (
+    <section class="section on-light" style="padding-bottom:calc(var(--section) * .6)">
+      <div class="container">
+        <div class="section-head section-head--split" style="margin-bottom:40px">
+          <div>
+            <p class="eyebrow" data-reveal>In the field</p>
+            <h2 class="h2" data-split>Recent <em>moments.</em></h2>
+          </div>
+          <p class="lede" data-reveal>Drag or swipe to explore. <a class="link-arrow" href="/gallery/" style="color:var(--blue-ink)">Full gallery <Icon name="arrow" size={14} /></a></p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="strip" data-strip>
+          {s.gallery.slice(1).map((g) => <figure><Img name={g} alt={`${s.title}: photo from a recent programme`} sizes="(min-width: 700px) 520px, 78vw" /></figure>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section on-light" style="padding-top:calc(var(--section) * .5)">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:40px">
+        <p class="eyebrow" data-reveal>Explore more</p>
+        <h2 class="h2" data-split>Other <em>programmes.</em></h2>
+      </div>
+      <div class="related">
+        {related.map((r, i) => (
+          <a href={`/services/${r.slug}/`} data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="related__top"><Icon name={r.icon} size={26} /><Icon name="arrowUpRight" size={22} /></span>
+            <span><h3>{r.title}</h3><p>{r.kicker}</p></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={`Plan your ${s.title.toLowerCase()} <em>with us.</em>`} image={ctaImg} />
+</Base>

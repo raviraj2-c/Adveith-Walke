@@ -1,0 +1,66 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, site, whatsappLink } from '../data/site';
+import { services } from '../data/services';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header" data-header>
+  <div class="site-header__inner container">
+    <Logo />
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        {nav.map((item) => (
+          <li class={item.label === 'Services' ? 'has-menu' : undefined}>
+            <a href={item.href} class="site-nav__link" aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+              {item.label === 'Services' && <svg class="caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>}
+            </a>
+            {item.label === 'Services' && (
+              <div class="mega" role="group" aria-label="Services">
+                <div class="mega__grid">
+                  {services.map((s) => (
+                    <a class="mega__item" href={`/services/${s.slug}/`}>
+                      <span class="mega__icon"><Icon name={s.icon} size={20} /></span>
+                      <span>
+                        <span class="mega__title">{s.title}</span>
+                        <span class="mega__kicker">{s.kicker}</span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+                <a class="mega__all" href="/services/">View all services <Icon name="arrow" size={16} /></a>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--primary btn--sm" href="/contact/#book" data-magnetic>Book a consultation</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+  <nav aria-label="Mobile">
+    <ol>
+      {nav.map((item, i) => (
+        <li style={`--i:${i}`}>
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            <span class="mobile-menu__num">0{i + 1}</span>{item.label}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+  <div class="mobile-menu__foot">
+    <a class="btn btn--primary" href="/contact/#book">Book a consultation</a>
+    <a class="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp us</a>
+    <p class="mobile-menu__tag">{site.tagline}</p>
+  </div>
+</div>

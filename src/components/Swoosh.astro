@@ -1,0 +1,16 @@
+---
+/** The arrow from the Focus Forward mark, used as a drawn-on-scroll motif. */
+interface Props { class?: string; draw?: boolean; id?: string }
+const { class: cls, draw = true, id = 'sw' + Math.random().toString(36).slice(2, 7) } = Astro.props;
+---
+<svg class:list={['swoosh', cls]} viewBox="0 0 1000 300" fill="none" aria-hidden="true" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id={`${id}-g`} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3D9BFF" stop-opacity="0" />
+      <stop offset=".55" stop-color="#3D9BFF" stop-opacity=".9" />
+      <stop offset="1" stop-color="#9CCBFF" />
+    </linearGradient>
+  </defs>
+  <path class="swoosh__line" data-draw={draw ? '' : undefined} d="M10 290 C 260 120, 560 70, 955 58" stroke={`url(#${id}-g)`} stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  <path class="swoosh__head" d="M915 30 L 985 57 L 918 88 L 932 58 Z" fill="#9CCBFF" />
+</svg>

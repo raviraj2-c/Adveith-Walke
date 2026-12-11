@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../data/services';
+---
+<Base title="Services" description="Industrial visits, global immersion programmes, study tours, corporate readiness training, outbound learning and industry expert sessions for universities.">
+  <PageHero
+    eyebrow="Services"
+    title="Programmes that make industry <em>part of the syllabus.</em>"
+    lede="Six engagement formats for management and engineering institutions. Run one, or combine them into a year-long calendar."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
+  >
+    <div class="hero__actions" data-reveal style="--d:.4s">
+      <a class="btn btn--primary" href="#list" data-magnetic>See all six <Icon name="arrow" size={18} /></a>
+      <a class="btn btn--ghost" href="/contact/#book"><Icon name="calendar" size={18} /> Book a consultation</a>
+    </div>
+  </PageHero>
+
+  <section class="section on-light" id="list">
+    <div class="container svc-cards">
+      {services.map((s) => (
+        <article class="svc-card">
+          <a class="svc-card__media" href={`/services/${s.slug}/`} data-reveal="clip" tabindex="-1" aria-hidden="true">
+            <Img name={s.hero} alt="" sizes="(min-width: 960px) 52vw, 100vw" />
+            <span class="svc-card__num">{s.number} / 0{services.length}</span>
+          </a>
+          <div>
+            <p class="svc-card__kicker" data-reveal><Icon name={s.icon} size={20} /> {s.kicker}</p>
+            <h2 data-reveal><a href={`/services/${s.slug}/`}>{s.title}</a></h2>
+            <p data-reveal>{s.short}</p>
+            <ul data-reveal>{s.idealFor.map((t) => <li class="chip">{t}</li>)}</ul>
+            <div data-reveal style="display:flex;flex-wrap:wrap;gap:12px">
+              <a class="btn btn--dark" href={`/services/${s.slug}/`}>Explore programme <Icon name="arrow" size={18} /></a>
+              <a class="btn btn--outline" href={`/contact/?service=${s.slug}#book`}>Enquire</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand title="Not sure which <em>fits best?</em>" text="Share your programme, batch size and timeline. We will recommend the right mix of formats for your students." />
+</Base>
